@@ -372,3 +372,16 @@ html[dir="rtl"] .transfer-line i { transform: scaleX(-1); }
   .menu-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
+
+
+/* FAQ: native, keyboard-accessible disclosure cards */
+#faq .copy-card { display:grid; gap:12px; border:0; padding:0; background:none; max-width:900px; }
+#faq details { border:1px solid rgba(90,190,205,.22); border-radius:12px; background:rgba(90,190,205,.035); overflow:hidden; }
+#faq summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 22px; cursor:pointer; font-weight:600; list-style:none; }
+#faq summary::-webkit-details-marker { display:none; }
+#faq summary::after { content:"+"; color:#56d5e5; font-size:1.35em; flex-shrink:0; }
+#faq details[open] summary::after { content:"−"; }
+#faq details[open] { border-color:rgba(90,190,205,.5); }
+#faq summary:focus-visible { outline:2px solid #56d5e5; outline-offset:-4px; }
+#faq details p { margin:0; padding:0 22px 20px; line-height:1.65; }
+@media(max-width:600px) { #faq summary { padding:14px 16px; } #faq details p { padding:0 16px 16px; } }
