@@ -67,7 +67,8 @@
           dictionary = await response.json();
           if (!dictionary || typeof dictionary !== 'object' || Array.isArray(dictionary)) throw new Error('Invalid translation');
           const keys = [...units.map(unit => unit.key), originalTitle, originalDescription].filter(Boolean);
-          if (keys.some(key => typeof dictionary[key] !== 'string' || !dictionary[key].trim())) throw new Error('Incomplete translation');
+          // New or revised copy falls back to English until its translation is available.
+          if (keys.some(key => typeof dictionary[key] !== 'string' || !dictionary[key].trim())) console.info('Some updated content uses English fallback.');
           dictionaries.set(code, dictionary);
         }
       }
