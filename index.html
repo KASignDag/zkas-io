@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="ZKAS is a private-by-default proof-of-work BlockDAG using Orchard/Halo 2 privacy and kHeavyHash merged mining." />
-  <title>ZKAS | Private by default</title>
+  <title>ZKAS.io | Independent community website</title>
   <link rel="icon" href="https://zkas.info/logo-192.png" type="image/png" />
   <link rel="apple-touch-icon" href="https://zkas.info/logo-180.png" />
   <link rel="stylesheet" href="styles.css" />
@@ -16,7 +16,7 @@
   <header class="site-header">
     <a class="brand" href="#top" aria-label="ZKAS home">
       <img class="brand-logo" src="https://zkas.info/logo.png" alt="ZKAS official logo" />
-      <span>ZKAS</span>
+      <span>ZKAS.io · Community</span>
     </a>
 
     <nav id="site-nav" class="site-nav" aria-label="Primary">
@@ -29,6 +29,7 @@
       <a href="#payments">Payments</a>
       <a href="#build">Build</a>
       <a href="#network">Network</a>
+      <a href="#ecosystem">Ecosystem</a>
     </nav>
     <div class="header-controls">
       <label class="language-picker" data-no-i18n>
@@ -295,14 +296,10 @@
         <div class="wallet-panel" data-wallet-panel="buy" hidden>
           <div class="wallet-panel-head">
             <span class="wallet-step-num">02</span>
-            <div><h3>Exchange access</h3><p>Choose an exchange below. Clicking a logo opens that exchange's ZKAS / USDT market directly.</p></div>
+            <div><h3>Exchange access</h3><p>NonKYC is currently listed on the official ZKas homepage. Check availability before trading.</p></div>
           </div>
 
           <div class="exchange-logo-grid" aria-label="ZKAS exchanges">
-            <a class="exchange-logo-tile" href="https://neoxa.exchange/trade/ZKAS_USDT" target="_blank" rel="noopener" aria-label="Trade ZKAS on NeoxEX">
-              <img src="https://neoxa.exchange/favicon.ico" alt="NeoxEX" />
-              <span>NeoxEX</span>
-            </a>
             <a class="exchange-logo-tile" href="https://nonkyc.io/market/ZKAS_USDT" target="_blank" rel="noopener" aria-label="View ZKAS on NonKYC">
               <img src="https://nonkyc.io/images/logo-yellow-header-micon.png" alt="NonKYC" />
               <span>NonKYC</span>
@@ -320,13 +317,7 @@
             </div>
           </div>
 
-          <div class="otc-access">
-            <div>
-              <strong>ZKAS OTC</strong>
-              <span>View the shared ZKAS OTC order book, completed trades and live offers.</span>
-            </div>
-            <a class="btn btn-secondary" href="https://zkas.stream/#otc" target="_blank" rel="noopener">Open ZKAS OTC ↗</a>
-          </div>
+          
 
           <div class="exchange-note"><strong>Before trading:</strong> verify the pair, deposit and withdrawal status, and send a small test amount first. Exchange availability and regional access are controlled by each platform.</div>
         </div>
@@ -378,8 +369,8 @@
     <section id="payments" class="section shell">
       <div class="section-heading reveal">
         <p class="eyebrow">PAYMENTS &amp; MERCHANTS</p>
-        <h2>Accept ZKAS payments with BTCPay Server.</h2>
-        <p>Businesses can now accept shielded ZKAS payments through the ZKas plugin for BTCPay Server, using self-hosted payment infrastructure.</p>
+        <h2>Accept ZKAS payments.</h2>
+        <p>Businesses can now accept shielded ZKAS payments through the ZKas plugin for BTCPay Server, using self-hosted payment infrastructure. The project also documents a merchant gateway and WooCommerce integration; check the official documentation for current testing and release status.</p>
       </div>
       <div class="feature-grid">
         <article class="feature reveal">
@@ -415,12 +406,27 @@
         <div>
           <p class="eyebrow">BUILD</p>
           <h2>Open source by design.</h2>
-          <p>Core software, SDKs, payment tools and technical documentation are available publicly for developers and operators.</p>
+          <p>Core software, SDKs, payment tools and technical documentation are available publicly for developers and operators. Consult the official documentation for current requirements.</p>
         </div>
         <div class="builder-links">
           <a href="https://github.com/firecash/zkas-rusty" target="_blank" rel="noopener"><span>Core source</span><strong>GitHub ↗</strong></a>
           <a href="https://github.com/firecash/zkas-sdk" target="_blank" rel="noopener"><span>Developer tools</span><strong>ZKAS SDK ↗</strong></a>
           <a href="https://zkas.info/whitepaper.html" target="_blank" rel="noopener"><span>Protocol</span><strong>Whitepaper ↗</strong></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem" class="section shell">
+      <div class="builder-panel reveal">
+        <div><p class="eyebrow">ECOSYSTEM</p><h2>Explore the ZKas ecosystem.</h2><p>Find current wallets, mining pools, payment tools and community services through the official directory. Third-party services have their own terms and risks.</p></div>
+        <div class="builder-links">
+          <a href="https://services.zkas.info/" target="_blank" rel="noopener"><span>Official directory</span><strong>Explore services ↗</strong></a>
+          <a href="https://docs.zkas.info/" target="_blank" rel="noopener"><span>Technical resources</span><strong>Official documentation ↗</strong></a>
+          <a href="https://zkas.info/" target="_blank" rel="noopener"><span>Project updates and resources</span><strong>Official ZKas website ↗</strong></a>
+          <a href="https://k1pool.com/" target="_blank" rel="noopener"><span>Mining pool</span><strong>K1Pool ↗</strong></a>
+          <a href="https://kekpool.com/" target="_blank" rel="noopener"><span>Mining pool</span><strong>KekPool ↗</strong></a>
+          <a href="https://rkstratum.rustykaspa.org/" target="_blank" rel="noopener"><span>Mining software</span><strong>RK-Stratum ↗</strong></a>
+          <a href="https://ai-uncensored.online/" target="_blank" rel="noopener"><span>Accepts ZKAS</span><strong>Uncensored AI ↗</strong></a>
         </div>
       </div>
     </section>
@@ -435,7 +441,7 @@
         <div class="network-orb"><img src="https://zkas.info/logo.png" alt="" /></div>
         <div>
           <h3>ZKAS BlockDAG Explorer</h3>
-          <p>Blocks, transactions, addresses and network information.</p>
+          <p>Public blocks and network activity; shielded payment details and wallet balances remain private.</p>
         </div>
         <a class="btn btn-secondary" href="https://explorer.zkas.info" target="_blank" rel="noopener">Open explorer ↗</a>
       </div>
@@ -444,7 +450,7 @@
     <section class="section manifesto shell reveal">
       <p class="eyebrow">ZKAS</p>
       <h2>No premine. Proof of work from genesis.</h2>
-      <p class="big-copy">ZKAS launched with no presale, founder allocation or airdrop. Its genesis coinbase is documented as provably unspendable, with issuance occurring through mining.</p>
+      <p class="big-copy">ZKAS launched with no presale, founder allocation or airdrop. Its genesis coinbase is documented as provably unspendable, with issuance occurring through mining. Genesis also embeds the hash of Bitcoin block 959,713 as a publicly verifiable launch-time anchor.</p>
       <div class="cta-row">
         <a class="btn btn-secondary" href="https://zkas.info/whitepaper.html" target="_blank" rel="noopener">Read the whitepaper ↗</a>
       </div>
@@ -468,7 +474,7 @@
       <a href="https://x.com/ZKas_X" target="_blank" rel="noopener">X @ZKas_X ↗</a>
       <a href="https://x.com/ZKas_Stream" target="_blank" rel="noopener">X @ZKas_Stream ↗</a>
     </div>
-    <p class="footer-note">This independent ZKAS.io landing page is intended as a community-facing front page for the network and links to official ZKAS resources where appropriate.</p>
+    <p class="footer-note">ZKAS.io is an independent, community-maintained website, not the official project website. Visit zkas.info for authoritative project information, documentation and announcements.</p>
     <p class="footer-note translation-note" id="translationNote" hidden>Translations are generated automatically. Refer to English for the original wording.</p>
     <div class="site-views" aria-live="polite">
       <span>Site views</span>
