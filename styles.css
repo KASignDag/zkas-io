@@ -385,3 +385,6 @@ html[dir="rtl"] .transfer-line i { transform: scaleX(-1); }
 #faq summary:focus-visible { outline:2px solid #15d6bf; outline-offset:-4px; }
 #faq details p { margin:0; padding:0 22px 20px; line-height:1.65; }
 @media(max-width:600px) { #faq summary { padding:14px 16px; } #faq details p { padding:0 16px 16px; } }
+
+/* Keep the hero headline's hyphen clear of adjacent letters without changing translation keys. */
+.hero h1 span { letter-spacing: -.025em; }
