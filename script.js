@@ -154,9 +154,9 @@ document.querySelectorAll('[data-placeholder]').forEach(link => {
 
     // back glows
     const glow = ctx.createRadialGradient(width * 0.64, height * 0.45, 20, width * 0.64, height * 0.45, width * 0.48);
-    glow.addColorStop(0, 'rgba(133, 235, 255, 0.10)');
-    glow.addColorStop(0.42, 'rgba(133, 235, 255, 0.03)');
-    glow.addColorStop(1, 'rgba(133, 235, 255, 0)');
+    glow.addColorStop(0, 'rgba(79, 225, 204, 0.10)');
+    glow.addColorStop(0.42, 'rgba(79, 225, 204, 0.03)');
+    glow.addColorStop(1, 'rgba(79, 225, 204, 0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, width, height);
 
@@ -172,7 +172,7 @@ document.querySelectorAll('[data-placeholder]').forEach(link => {
       ctx.beginPath();
       ctx.moveTo(p1.x, p1.y);
       ctx.lineTo(p2.x, p2.y);
-      ctx.strokeStyle = edge.ghost ? 'rgba(161, 201, 255, 0.06)' : 'rgba(190, 225, 255, 0.14)';
+      ctx.strokeStyle = edge.ghost ? 'rgba(121, 191, 178, 0.06)' : 'rgba(190, 225, 216, 0.14)';
       ctx.lineWidth = edge.ghost ? 0.8 : 1.1;
       ctx.stroke();
     }
@@ -198,13 +198,13 @@ document.querySelectorAll('[data-placeholder]').forEach(link => {
       const y2 = lerp(p1.y, p2.y, head);
       const grad = ctx.createLinearGradient(x1, y1, x2, y2);
       if (pulse.hue === 'violet') {
-        grad.addColorStop(0, `rgba(169, 145, 255, 0)`);
-        grad.addColorStop(0.25, `rgba(169, 145, 255, ${pulse.alpha * 0.45})`);
-        grad.addColorStop(1, `rgba(232, 215, 255, ${pulse.alpha})`);
+        grad.addColorStop(0, `rgba(105, 185, 173, 0)`);
+        grad.addColorStop(0.25, `rgba(105, 185, 173, ${pulse.alpha * 0.45})`);
+        grad.addColorStop(1, `rgba(210, 249, 237, ${pulse.alpha})`);
       } else {
-        grad.addColorStop(0, `rgba(102, 228, 255, 0)`);
-        grad.addColorStop(0.25, `rgba(102, 228, 255, ${pulse.alpha * 0.55})`);
-        grad.addColorStop(1, `rgba(220, 252, 255, ${pulse.alpha})`);
+        grad.addColorStop(0, `rgba(21, 214, 191, 0)`);
+        grad.addColorStop(0.25, `rgba(21, 214, 191, ${pulse.alpha * 0.55})`);
+        grad.addColorStop(1, `rgba(220, 252, 244, ${pulse.alpha})`);
       }
       ctx.strokeStyle = grad;
       ctx.lineWidth = pulse.width;
@@ -213,8 +213,8 @@ document.querySelectorAll('[data-placeholder]').forEach(link => {
       ctx.lineTo(x2, y2);
       ctx.stroke();
 
-      ctx.fillStyle = pulse.hue === 'violet' ? `rgba(233, 226, 255, ${pulse.alpha})` : `rgba(234, 255, 255, ${pulse.alpha})`;
-      ctx.shadowColor = pulse.hue === 'violet' ? 'rgba(169, 145, 255, .85)' : 'rgba(102, 228, 255, .85)';
+      ctx.fillStyle = pulse.hue === 'violet' ? `rgba(224, 250, 241, ${pulse.alpha})` : `rgba(234, 255, 249, ${pulse.alpha})`;
+      ctx.shadowColor = pulse.hue === 'violet' ? 'rgba(105, 185, 173, .85)' : 'rgba(21, 214, 191, .85)';
       ctx.shadowBlur = 14;
       ctx.beginPath();
       ctx.arc(x2, y2, pulse.width * 0.72, 0, Math.PI * 2);
@@ -238,24 +238,24 @@ document.querySelectorAll('[data-placeholder]').forEach(link => {
 
       const fill = ctx.createLinearGradient(x, y, x + size, y + size);
       if (active) {
-        fill.addColorStop(0, 'rgba(100, 230, 255, 0.96)');
-        fill.addColorStop(1, 'rgba(110, 147, 255, 0.95)');
+        fill.addColorStop(0, 'rgba(65, 229, 203, 0.96)');
+        fill.addColorStop(1, 'rgba(25, 151, 135, 0.95)');
       } else {
-        fill.addColorStop(0, 'rgba(26, 56, 78, 0.94)');
-        fill.addColorStop(1, 'rgba(17, 34, 54, 0.88)');
+        fill.addColorStop(0, 'rgba(22, 58, 54, 0.94)');
+        fill.addColorStop(1, 'rgba(14, 36, 34, 0.88)');
       }
 
-      ctx.shadowColor = active ? 'rgba(102, 228, 255, .36)' : 'rgba(0, 0, 0, .22)';
+      ctx.shadowColor = active ? 'rgba(21, 214, 191, .36)' : 'rgba(0, 0, 0, .22)';
       ctx.shadowBlur = active ? 20 : 10;
       roundedRect(x, y, size, size, 8);
       ctx.fillStyle = fill;
       ctx.fill();
       ctx.shadowBlur = 0;
-      ctx.strokeStyle = active ? 'rgba(226, 248, 255, 0.55)' : 'rgba(185, 225, 255, 0.16)';
+      ctx.strokeStyle = active ? 'rgba(226, 248, 240, 0.55)' : 'rgba(185, 225, 213, 0.16)';
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      ctx.fillStyle = active ? 'rgba(245, 252, 255, 0.96)' : 'rgba(208, 237, 255, 0.72)';
+      ctx.fillStyle = active ? 'rgba(5, 25, 22, 0.96)' : 'rgba(208, 237, 228, 0.72)';
       ctx.font = `700 ${Math.max(10, size * 0.33)}px Inter, system-ui, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -267,7 +267,7 @@ document.querySelectorAll('[data-placeholder]').forEach(link => {
       const px = ((i * 53.17) % width) + Math.sin(now * 0.0002 + i) * 18;
       const py = ((i * 87.31) % height) + Math.cos(now * 0.00017 + i * 0.8) * 14;
       const a = 0.06 + (Math.sin(now * 0.001 + i) + 1) * 0.04;
-      ctx.fillStyle = `rgba(190, 235, 255, ${a.toFixed(3)})`;
+      ctx.fillStyle = `rgba(190, 235, 221, ${a.toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(px, py, 1.3, 0, Math.PI * 2);
       ctx.fill();
