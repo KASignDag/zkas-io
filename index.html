@@ -26,11 +26,13 @@
       <a href="#tokenomics">Tokenomics</a>
       <a href="#privacy">Privacy</a>
       <a href="#wallet">Wallets</a>
+      <a href="#downloads">Downloads</a>
       <a href="#mining">Mining</a>
       <a href="#payments">Payments</a>
       <a href="#build">Build</a>
       <a href="#network">Network</a>
       <a href="#ecosystem">Ecosystem</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="header-controls">
@@ -148,7 +150,11 @@
       <div class="obsidian-pillars">
         <article><span class="obsidian-glyph" aria-hidden="true">#</span><h3>Why quantum matters</h3><p>A sufficiently capable quantum computer could break the elliptic-curve mathematics behind many cryptocurrencies. Obsidian uses hash-based signatures and proofs to avoid that particular vulnerability.</p><strong class="obsidian-number">~128 bits</strong><small>Estimated quantum security target, not a guarantee</small></article>
         <article><span class="obsidian-glyph" aria-hidden="true">✓</span><h3>Private, yet verifiable</h3><p>Imagine showing a cashier that you have enough money without exposing your balance or payment history. A zero-knowledge proof lets a node check the rules without seeing the private payment details.</p><strong class="obsidian-number">Hash-based</strong><small>SLH-DSA signatures and BLAKE2b STARK proofs</small></article>
-        <article><span class="obsidian-glyph" aria-hidden="true">▦</span><h3>Less data to keep</h3><p>Payment proofs are large, but nodes can discard them after verified summaries and finality. The goal is to let people run nodes without storing every historical proof forever.</p><strong class="obsidian-number">384 B</strong><small>Permanent pool state per payment, with Ledger Summary available</small></article>
+        <article><span class="obsidian-glyph" aria-hidden="true">▦</span><h3>Less data to keep</h3><p>Payment proofs are large, but nodes can discard them after verified summaries and finality. The goal is to let people run nodes without storing every historical proof forever.</p><strong class="obsidian-number">384 B</strong><small>Permanent pool state per payment; additional data until Ledger Summary ships</small></article>
+      </div>
+      <div class="token-grid obsidian-compare">
+        <article class="token-card"><p class="eyebrow">LIVE TODAY</p><h3>ZKAS Orchard</h3><div class="emission-line"><span>Privacy</span><b>Orchard + Halo 2</b></div><div class="emission-line"><span>Quantum resistance</span><b>Not post-quantum</b></div><div class="emission-line"><span>Wallet</span><b>Current ZKAS wallet</b></div><div class="emission-line"><span>Block target</span><b>~1 second</b></div></article>
+        <article class="token-card"><p class="eyebrow">NOT ACTIVATED</p><h3>ZKAS Obsidian</h3><div class="emission-line"><span>Privacy</span><b>Hash-based proofs</b></div><div class="emission-line"><span>Quantum resistance</span><b>~128-bit target</b></div><div class="emission-line"><span>Wallet</span><b>Separate 24-word wallet</b></div><div class="emission-line"><span>Block target</span><b>~1 second</b></div></article>
       </div>
       <div class="obsidian-lesson">
         <div class="obsidian-lesson-head"><div><h3>Follow a private payment</h3><p>Open each step to see how the design works after activation.</p></div><span class="obsidian-lesson-tag">Interactive explainer</span></div>
@@ -163,8 +169,9 @@
         <div class="obsidian-faq">
           <h3>What does this mean for me?</h3>
           <details><summary>Is my ZKAS quantum-resistant today?</summary><p>No. Today's Orchard payment layer remains curve-based. Obsidian is a planned upgrade, and a sufficiently capable quantum computer is a future threat, not evidence that current coins have already been broken.</p></details>
-          <details><summary>Do I need to move my coins now?</summary><p>No migration is available before activation. The published design calls for a manual move from Orchard to a new Obsidian wallet during a limited migration period. Wait for official release instructions, verify software and never enter your recovery phrase on a website.</p></details>
-          <details><summary>Does it replace Kaspa or change mining hardware?</summary><p>No. ZKAS retains its own GHOSTDAG ordering and kHeavyHash proof of work, including Kaspa merge mining. The change is to the payment layer. Summarizers are separate from miners and share payment fees with them; miners retain the block subsidy.</p></details>
+          <details><summary>Do I need to move my coins now?</summary><p>No migration is available before activation. The published design specifies a separate 24-word Obsidian wallet and a manual move from Orchard. Once activated, Orchard allows only moves into the hash pool and closes 182.625 days later. Migration amounts are public. No activation date is confirmed. Wait for official instructions, verify software and never enter your recovery phrase on a website.</p></details>
+          <details><summary>Does Ledger Summary exist today?</summary><p>No. Payment Proof Summaries are part of the Obsidian design; Ledger Summary is a separate, optional node-software feature planned after activation. Until verified coverage is available, nodes retain an additional 279-byte input row per payment. Even with summaries, permanent pool state grows as payments are made.</p></details>
+          <details><summary>Does it replace Kaspa or change mining hardware?</summary><p>No. ZKAS retains its own GHOSTDAG ordering and kHeavyHash proof of work, including Kaspa merge mining. The change is to the payment layer. Summarizers and miners each receive half of payment fees in the published design; miners retain the full block subsidy.</p></details>
           <details><summary>Does private mean completely anonymous?</summary><p>No. Payment details are designed to stay hidden on the ledger, but recipient codes, wallet handling, network metadata and off-chain activity still matter. The protocol cannot guarantee anonymity against every observer.</p></details>
         </div>
         <div class="obsidian-resources">
@@ -283,6 +290,25 @@
       </div>
     </section>
 
+    <section id="learn-privacy" class="section shell">
+      <div class="section-heading"><p class="eyebrow">PRIVACY IN PRACTICE</p><h2>Different networks, different privacy models.</h2><p>Ordinary payment privacy is not the same as absolute anonymity. Block targets are not finality times.</p></div>
+      <div class="comparison-scroll" tabindex="0" aria-label="Cryptocurrency privacy comparison">
+        <table class="privacy-table"><thead><tr><th>Network</th><th>Ordinary transfer privacy</th><th>Approx. block target</th></tr></thead><tbody>
+          <tr><th>ZKAS (today)</th><td>Mandatory shielding (Orchard)</td><td>1 second</td></tr>
+          <tr><th>Bitcoin</th><td>Public ledger</td><td>10 minutes</td></tr>
+          <tr><th>Kaspa</th><td>Public ledger</td><td>0.1 second (10 BPS)</td></tr>
+          <tr><th>Monero</th><td>Mandatory privacy (RingCT)</td><td>2 minutes</td></tr>
+          <tr><th>Zcash</th><td>Optional shielding</td><td>25 seconds (NU7)</td></tr>
+        </tbody></table>
+      </div>
+      <p class="education-note"><a href="https://zkas.info/obsidian" target="_blank" rel="noopener">ZKAS comparison source ↗</a> · <a href="https://zips.z.cash/zip-0218" target="_blank" rel="noopener">Zcash NU7 specification ↗</a></p>
+      <p class="education-note">These are protocol targets, not measured payment latency or guarantees. Privacy also depends on wallet use and off-chain information. ZKAS today is not post-quantum.</p>
+      <div class="about-grid">
+        <article class="about-card"><h3>Everyday payments</h3><p>Pay someone without publishing your payment amount or wallet history to the ledger.</p></article>
+        <article class="about-card"><h3>Businesses and invoices</h3><p>Receive private invoices while keeping accounting records under your control.</p></article>
+        <article class="about-card"><h3>Donations and personal privacy</h3><p>Keep financial details off the public ledger while choosing what to disclose to recipients or accountants.</p></article>
+      </div>
+    </section>
     <section id="wallet" class="section shell wallet-hub-section">
       <div class="section-heading reveal">
         <p class="eyebrow">WALLET & EXCHANGES</p>
@@ -301,13 +327,13 @@
         <div class="wallet-panel active" data-wallet-panel="wallet">
           <div class="wallet-panel-head">
             <span class="wallet-step-num">01</span>
-            <div><h3>Choose your ZKAS wallet</h3><p>The official wallet supports Android, Windows, macOS, Linux and browsers, with 25 languages, encrypted payment notes and private chat. Keys remain under your control; no account or email is required.</p></div>
+            <div><h3>Choose your ZKAS wallet</h3><p>The official wallet supports Android, Windows, macOS, Linux and browsers, with 25 languages, encrypted payment notes and private chat. Keys remain under your control; no account or email is required. The browser wallet also works on iPhone; a native iOS app is not yet listed.</p></div>
           </div>
           <div class="wallet-option-grid">
             <a class="wallet-option" href="https://wallet.zkas.info" target="_blank" rel="noopener">
               <span class="wallet-icon">WEB</span><div><h4>Web Wallet</h4><p>Fastest way to get started from a browser or phone.</p><small>Non-custodial · easiest access</small></div><b>↗</b>
             </a>
-            <a class="wallet-option featured" href="https://github.com/firecash/zkas-wallet/releases" target="_blank" rel="noopener">
+            <a class="wallet-option featured" href="https://zkas.info/downloads/wallet/" target="_blank" rel="noopener">
               <span class="wallet-icon">APP</span><div><h4>Light Wallet</h4><p>Local-key wallet app for stronger everyday custody.</p><small>Self-custody · local keys</small></div><b>↗</b>
             </a>
             <a class="wallet-option" href="https://docs.zkas.info/wallet/" target="_blank" rel="noopener">
@@ -317,6 +343,7 @@
               <span class="wallet-icon">OFF</span><div><h4>Paper Wallet</h4><p>Create keys offline for long-term cold storage.</p><small>Cold storage · offline</small></div><b>↗</b>
             </a>
           </div>
+          <div class="safety-note"><strong>Wallet v1.0.54 · December 15, 2026</strong><span>Faster sync, in-browser proving, diversified receiving addresses, coin-holder voting and security fixes. Review the official release notes.</span> <a href="https://zkas.info/downloads/wallet/1.0.54/" target="_blank" rel="noopener">Release details ↗</a></div>
           <div class="wallet-guidance">
             <div><strong>For everyday use</strong><span>Light Wallet or Web Wallet</span></div>
             <div><strong>For larger / long-term holdings</strong><span>Local app, self-hosted wallet or paper wallet</span></div>
@@ -326,7 +353,7 @@
         <div class="wallet-panel" data-wallet-panel="buy" hidden>
           <div class="wallet-panel-head">
             <span class="wallet-step-num">02</span>
-            <div><h3>Exchange access</h3><p>NonKYC is currently listed on the official ZKas homepage. Check availability before trading.</p></div>
+            <div><h3>Exchange access</h3><p>The official trading directory lists NonKYC and XT.com for ZKAS/USDT. Availability, identity checks and regional restrictions depend on the exchange.</p></div>
           </div>
 
           <div class="exchange-logo-grid" aria-label="ZKAS exchanges">
@@ -334,6 +361,7 @@
               <img src="https://nonkyc.io/images/logo-yellow-header-micon.png" alt="NonKYC" />
               <span>NonKYC</span>
             </a>
+            <a class="exchange-logo-tile" href="https://www.xt.com/en/trade/zkas_usdt" target="_blank" rel="noopener" aria-label="View ZKAS on XT.com"><strong class="xt-wordmark">XT.com</strong><span>ZKAS / USDT</span></a>
           </div>
 
           <div class="market-trackers" aria-label="ZKAS market trackers">
@@ -349,7 +377,7 @@
 
           
 
-          <div class="exchange-note"><strong>Before trading:</strong> verify the pair, deposit and withdrawal status, and send a small test amount first. Exchange availability and regional access are controlled by each platform.</div>
+          <div class="exchange-note"><strong>Before trading:</strong> verify the pair, native ZKas main network, deposit and withdrawal status, and send a small test amount first. ZKAS is a native Layer-1 coin, not a token with a contract address. Exchange availability and regional access are controlled by each platform.</div>
         </div>
 
         <div class="wallet-panel" data-wallet-panel="transfer" hidden>
@@ -368,17 +396,27 @@
         <div class="wallet-panel" data-wallet-panel="help" hidden>
           <div class="wallet-panel-head">
             <span class="wallet-step-num">04</span>
-            <div><h3>Keep the basics simple</h3><p>Most losses happen around custody, wrong addresses, fake support and rushed transfers—not the protocol itself.</p></div>
+            <div><h3>Keep the basics simple</h3><p>Protect your recovery phrase, verify addresses and avoid fake support or rushed transfers.</p></div>
           </div>
           <div class="help-grid">
             <article><h4>Back up the seed</h4><p>Store your recovery phrase offline. Never type it into support chats, forms or exchange websites.</p></article>
-            <article><h4>Check the address</h4><p>Compare the first and last characters before approving a withdrawal.</p></article>
+            <article><h4>Check the address</h4><p>Verify the entire receive address and network before approving a withdrawal.</p></article>
             <article><h4>Use official links</h4><p>Open wallets and tools from ZKAS official resources rather than unsolicited messages or ads.</p></article>
             <article><h4>Test first</h4><p>A small test transaction is the safest way to verify the route before moving more.</p></article>
           </div>
-          <div class="cta-row"><a class="btn btn-primary" href="https://services.zkas.info/?filter=store" target="_blank" rel="noopener">Open official wallet directory ↗</a> <a class="btn btn-secondary" href="https://zkas.info/verify/" target="_blank" rel="noopener">Verify downloads ↗</a></div>
+          <div class="cta-row"><a class="btn btn-primary" href="https://services.zkas.info/?filter=store" target="_blank" rel="noopener">Open official wallet directory ↗</a> <a class="btn btn-secondary" href="https://zkas.info/downloads/" target="_blank" rel="noopener">Verify downloads ↗</a></div>
         </div>
       </div>
+    </section>
+
+    <section id="downloads" class="section shell">
+      <div class="section-heading"><p class="eyebrow">DOWNLOADS</p><h2>Official software and verification.</h2><p>Published versions as of December 18, 2026. Always check the linked download pages for newer releases.</p></div>
+      <div class="about-grid">
+        <article class="about-card"><h3>ZKAS Wallet</h3><p class="obsidian-number">v1.0.54</p><p>Android, Windows, macOS, Linux and browser.</p><a class="btn btn-secondary" href="https://zkas.info/downloads/wallet/" target="_blank" rel="noopener">Wallet downloads ↗</a></article>
+        <article class="about-card"><h3>ZKAS Full Node</h3><p class="obsidian-number">v1.0.14</p><p>Run and verify the network. Mainnet requires v1.0.11 or newer.</p><a class="btn btn-secondary" href="https://zkas.info/downloads/node/" target="_blank" rel="noopener">Node downloads ↗</a></article>
+        <article class="about-card"><h3>Merged Mining Bridge</h3><p class="obsidian-number">v1.0.12</p><p>ZKM1-compatible bridge for supported mining setups.</p><a class="btn btn-secondary" href="https://zkas.info/downloads/bridge/" target="_blank" rel="noopener">Bridge downloads ↗</a></article>
+      </div>
+      <div class="safety-note"><strong>Verify before installing</strong><span>Compare the downloaded file's SHA-256 checksum with the official release listing. The official wallet page includes a local file checker.</span> <a href="https://zkas.info/wallet" target="_blank" rel="noopener">Wallet verification ↗</a></div>
     </section>
 
     <section id="mining" class="section shell">
@@ -391,7 +429,8 @@
         <div class="builder-links">
           <a href="https://mining-pool.zkas.info" target="_blank" rel="noopener"><span>Official pool</span><strong>ZKas Pool ↗</strong></a>
           <a href="https://services.zkas.info/?filter=earn" target="_blank" rel="noopener"><span>Pool directory</span><strong>Mining options ↗</strong></a>
-          <a href="https://github.com/firecash/zkas-rusty" target="_blank" rel="noopener"><span>Self-hosted</span><strong>Run a node ↗</strong></a>
+          <a href="https://docs.zkas.info/node/" target="_blank" rel="noopener"><span>Self-hosted</span><strong>Run a node ↗</strong></a>
+          <a href="https://zkas.info/downloads/bridge/" target="_blank" rel="noopener"><span>Mining bridge</span><strong>Bridge downloads ↗</strong></a>
         </div>
       </div>
     </section>
@@ -422,10 +461,10 @@
       <div class="builder-panel reveal">
         <div>
           <h3>Start accepting ZKAS</h3>
-          <p>Requires BTCPay Server 2.4.7 or newer, a ZKas node, zkas-walletd and zkas-gateway. Follow the project documentation for installation and security guidance. Refunds and payouts are handled manually.</p>
+          <p>BTCPay plugin v0.1.1 requires BTCPay Server 2.4.7 or newer, a ZKas node, watch-only zkas-walletd and zkas-gateway at commit 024f019 or later. Follow the project documentation for installation and security guidance. Refunds and payouts are handled manually.</p>
         </div>
         <div class="builder-links">
-          <a href="https://github.com/firecash/zkas-btcpay-plugin" target="_blank" rel="noopener"><span>Merchant setup &amp; documentation</span><strong>Accept ZKAS payments ↗</strong></a>
+          <a href="https://zkas.info/code/btcpay" target="_blank" rel="noopener"><span>Merchant setup &amp; documentation</span><strong>Accept ZKAS payments ↗</strong></a>
           <a href="https://github.com/firecash/zkas-btcpay-plugin/releases" target="_blank" rel="noopener"><span>Plugin downloads</span><strong>Latest releases ↗</strong></a>
           <a href="https://docs.zkas.info/integrate/" target="_blank" rel="noopener"><span>Merchant integration guide</span><strong>WooCommerce setup ↗</strong></a>
           <a href="https://docs.zkas.info/integrate/" target="_blank" rel="noopener"><span>Invoices and webhooks</span><strong>Payment gateway ↗</strong></a>
@@ -442,11 +481,15 @@
           <p>Core software, SDKs, payment tools and technical documentation are available publicly for developers and operators. Developers can publish authenticated application data using 512-byte encrypted memos and a published incoming viewing key for a registry address. Authentication protects integrity, not authorization. Consult the official documentation for implementation details.</p>
         </div>
         <div class="builder-links">
-          <a href="https://github.com/firecash/zkas-rusty" target="_blank" rel="noopener"><span>Core source</span><strong>GitHub ↗</strong></a>
-          <a href="https://github.com/firecash/zkas-sdk" target="_blank" rel="noopener"><span>Developer tools</span><strong>ZKAS SDK ↗</strong></a>
+          <a href="https://zkas.info/code/rusty" target="_blank" rel="noopener"><span>Core source</span><strong>Radicle ↗</strong></a>
+          <a href="https://zkas.info/code" target="_blank" rel="noopener"><span>Official source index</span><strong>All repositories ↗</strong></a>
+          <a href="https://github.com/firecash/zkas-rusty" target="_blank" rel="noopener"><span>Secondary source</span><strong>GitHub ↗</strong></a>
+          <a href="https://zkas.info/code/sdk" target="_blank" rel="noopener"><span>Developer tools</span><strong>ZKAS SDK ↗</strong></a>
           <a href="https://zkas.info/whitepaper.html" target="_blank" rel="noopener"><span>Protocol</span><strong>Whitepaper ↗</strong></a>
           <a href="https://docs.zkas.info/integrate/" target="_blank" rel="noopener"><span>Developer reference</span><strong>Integration guide ↗</strong></a>
-          <a href="https://zkas.info/verify/" target="_blank" rel="noopener"><span>Release integrity</span><strong>Verify downloads ↗</strong></a>
+          <a href="https://zkas.info/code/gateway" target="_blank" rel="noopener"><span>Merchant tools</span><strong>Payment gateway ↗</strong></a>
+          <a href="https://zkas.info/code/vprogs" target="_blank" rel="noopener"><span>Research only</span><strong>Experimental Kaspa bridge ↗</strong></a>
+          <a href="https://zkas.info/downloads/" target="_blank" rel="noopener"><span>Release integrity</span><strong>Verify downloads ↗</strong></a>
         </div>
       </div>
     </section>
@@ -458,23 +501,35 @@
           <a href="https://services.zkas.info/" target="_blank" rel="noopener"><span>Official directory</span><strong>Explore services ↗</strong></a>
           <a href="https://docs.zkas.info/" target="_blank" rel="noopener"><span>Technical resources</span><strong>Official documentation ↗</strong></a>
           <a href="https://zkas.info/" target="_blank" rel="noopener"><span>Project updates and resources</span><strong>Official ZKas website ↗</strong></a>
-          <a href="https://k1pool.com/" target="_blank" rel="noopener"><span>Mining pool</span><strong>K1Pool ↗</strong></a>
+          <a href="https://k1pool.com/pool/kaspa" target="_blank" rel="noopener"><span>Mining pool</span><strong>K1Pool ↗</strong></a>
           <a href="https://kekpool.com/" target="_blank" rel="noopener"><span>Mining pool</span><strong>KekPool ↗</strong></a>
-          <a href="https://rkstratum.rustykaspa.org/" target="_blank" rel="noopener"><span>Mining software</span><strong>RK-Stratum ↗</strong></a>
+          <a href="https://rkstratum.rustykaspa.org/bridges?mode=multicoin" target="_blank" rel="noopener"><span>Mining software</span><strong>RK-Stratum ↗</strong></a>
           <a href="https://ai-uncensored.online/" target="_blank" rel="noopener"><span>Accepts ZKAS</span><strong>Uncensored AI ↗</strong></a>
-          <a href="https://miningpoolstats.stream/" target="_blank" rel="noopener"><span>Mining statistics</span><strong>MiningPoolStats ↗</strong></a>
-          <a href="https://www.hashrate.no/" target="_blank" rel="noopener"><span>Mining statistics</span><strong>Hashrate.no ↗</strong></a>
-          <a href="https://whattomine.com/" target="_blank" rel="noopener"><span>Mining profitability</span><strong>WhatToMine ↗</strong></a>
-          <a href="https://minerstat.com/" target="_blank" rel="noopener"><span>Mining statistics</span><strong>Minerstat ↗</strong></a>
+          <a href="https://miningpoolstats.stream/zkas" target="_blank" rel="noopener"><span>Mining statistics</span><strong>MiningPoolStats ↗</strong></a>
+          <a href="https://www.hashrate.no/coins/zkas" target="_blank" rel="noopener"><span>Mining statistics</span><strong>Hashrate.no ↗</strong></a>
+          <a href="https://whattomine.com/coins/482-zkas-kheavyhash" target="_blank" rel="noopener"><span>Mining profitability</span><strong>WhatToMine ↗</strong></a>
+          <a href="https://minerstat.com/coin/ZKAS" target="_blank" rel="noopener"><span>Mining statistics</span><strong>Minerstat ↗</strong></a>
           <a href="https://zkas-mining.web.app/" target="_blank" rel="noopener"><span>Community calculator</span><strong>Merged mining earnings ↗</strong></a>
           <a href="https://zkas.stream/" target="_blank" rel="noopener"><span>Community analytics</span><strong>ZKAS Stream ↗</strong></a>
           <a href="https://zkas.info/blogs" target="_blank" rel="noopener"><span>Project news</span><strong>Official blog ↗</strong></a>
+          <a href="https://zkas.info/branding/" target="_blank" rel="noopener"><span>Community artwork</span><strong>Logos and media kit ↗</strong></a>
+          <a href="https://zkas.info/trade/" target="_blank" rel="noopener"><span>Official directory</span><strong>Trading venues ↗</strong></a>
           <a href="https://zkas.info/reserves.html" target="_blank" rel="noopener"><span>Project transparency</span><strong>Growth fund ↗</strong></a>
           <a href="https://zkas.info/fundraising" target="_blank" rel="noopener"><span>Project fundraising</span><strong>Listing fund ↗</strong></a>
         </div>
       </div>
     </section>
 
+    <section id="roadmap" class="section shell">
+      <div class="section-heading"><p class="eyebrow">NETWORK EVOLUTION</p><h2>From launch to Obsidian.</h2><p>Published project milestones and research. Planned upgrades are not live features.</p></div>
+      <div class="start-flow">
+        <article class="start-step"><span class="start-number">✓</span><div><h3>Mainnet · July 26, 2026</h3><p>Bitcoin-anchored genesis, mandatory Orchard privacy, proof of work.</p></div><a href="https://zkas.info/fair-launch/" target="_blank" rel="noopener">Fair launch ↗</a></article>
+        <article class="start-step"><span class="start-number">✓</span><div><h3>NU1 · August 4, 2026</h3><p>First mainnet hard fork at DAA 757,000.</p></div><a href="https://zkas.info/plan-draft-public-v2/progress/" target="_blank" rel="noopener">Research timeline ↗</a></article>
+        <article class="start-step"><span class="start-number">✓</span><div><h3>ZKrise · October 15, 2026</h3><p>The 5% development share ended, ZKM1 merge mining was bound to each solution, and consensus hardening was activated.</p></div><a href="https://zkas.info/ZKrise/" target="_blank" rel="noopener">ZKrise details ↗</a></article>
+        <article class="start-step"><span class="start-number">→</span><div><h3>Obsidian · not activated</h3><p>Hash-only payment design; separate Ledger Summary remains in development. No activation date confirmed.</p></div><a href="#obsidian">Learn about Obsidian</a></article>
+      </div>
+      <div class="cta-row"><a class="btn btn-secondary" href="https://zkas.info/roadmap/" target="_blank" rel="noopener">Official roadmap ↗</a> <a class="btn btn-secondary" href="https://zkas.info/plan-draft-public-v2/" target="_blank" rel="noopener">Research and capability map ↗</a></div>
+    </section>
     <section id="network" class="section shell">
       <div class="section-heading reveal">
         <p class="eyebrow">NETWORK</p>
@@ -505,16 +560,17 @@
     <section class="section manifesto shell reveal">
       <p class="eyebrow">ZKAS</p>
       <h2>No premine. Proof of work from genesis.</h2>
-      <p class="big-copy">ZKAS launched with no presale, founder allocation or airdrop. Its genesis coinbase is documented as provably unspendable, with issuance occurring through mining. Genesis also embeds the hash of Bitcoin block 959,713 as a publicly verifiable launch-time anchor. The project documents an initial difficulty equivalent to roughly 50 TH/s at one block per second. Nodes independently verify aggregate issuance even though individual payment amounts are hidden.</p>
+      <p class="big-copy">ZKAS launched with no presale, founder allocation or airdrop. Its genesis coinbase is documented as provably unspendable, with issuance occurring through mining. Genesis also embeds the hash of Bitcoin block 959,713 as a publicly verifiable launch-time anchor. The project documents an initial difficulty equivalent to roughly 50 TH/s at one block per second. Nodes independently verify aggregate issuance and public pool accounting, while the correctness of private balances depends on the cryptography and implementation.</p>
       <div class="cta-row">
-        <a class="btn btn-secondary" href="https://zkas.info/whitepaper.html" target="_blank" rel="noopener">Read the whitepaper ↗</a>
+        <a class="btn btn-secondary" href="https://zkas.info/fair-launch/" target="_blank" rel="noopener">Verify the fair launch ↗</a> <a class="btn btn-secondary" href="https://zkas.info/whitepaper.html" target="_blank" rel="noopener">Read the whitepaper ↗</a>
       </div>
     </section>
     <section id="faq" class="section shell">
       <div class="section-heading reveal"><p class="eyebrow">FAQ</p><h2>Understand ZKAS.</h2></div>
       <div class="copy-card reveal">
         <details><summary>Can I choose a transparent payment?</summary><p>No. Normal transfers use mandatory shielded privacy.</p></details>
-        <details><summary>How can supply be verified?</summary><p>Nodes validate aggregate issuance under consensus rules. See the official explorer and whitepaper.</p></details>
+        <details><summary>How can supply be verified?</summary><p>Nodes check issuance and the public pool accounting rules. Hidden note balances rely on the correctness of the proof system; a cryptographic or implementation flaw could undermine supply integrity. See the official whitepaper for limitations.</p></details>
+        <details><summary>Is a one-second block the same as finality?</summary><p>No. A payment may appear quickly, but confidence increases as more blocks build on it. The one-second block target is not a guarantee of irreversible settlement. Exchanges and merchants may require additional confirmations.</p></details>
         <details><summary>Can I prove a payment?</summary><p>Yes, with appropriate payment disclosure captured when sending. A viewing key is another option but may reveal broader wallet activity.</p></details>
         <details><summary>Can I mine with existing Kaspa hardware?</summary><p>Yes, use a compatible merged-mining pool or bridge. Consult the official mining guides.</p></details>
         <details><summary>Where can I get a wallet?</summary><p>Use the official wallet directory and verify downloads before installing.</p></details>
@@ -534,6 +590,7 @@
       <a href="mailto:support@zkas.info">support@zkas.info</a>
       <a href="https://explorer.zkas.info" target="_blank" rel="noopener">Explorer ↗</a>
       <a href="https://services.zkas.info/?filter=store" target="_blank" rel="noopener">Wallets ↗</a>
+      <a href="https://zkas.info/code" target="_blank" rel="noopener">Source code ↗</a>
       <a href="https://github.com/firecash/zkas-rusty" target="_blank" rel="noopener">GitHub ↗</a>
       <a href="https://discord.gg/jysMS4XNFT" target="_blank" rel="noopener">Discord ↗</a>
       <a href="https://t.me/zkasofficial" target="_blank" rel="noopener">Telegram ↗</a>
