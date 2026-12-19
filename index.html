@@ -21,6 +21,7 @@
 
     <nav id="site-nav" class="site-nav" aria-label="Primary">
       <a href="#about">About</a>
+      <a href="#obsidian">Obsidian</a>
       <a href="#get-started">Get Started</a>
       <a href="#tokenomics">Tokenomics</a>
       <a href="#privacy">Privacy</a>
@@ -129,6 +130,51 @@
       </div>
       <div class="cta-row reveal">
         <a class="btn btn-secondary" href="https://zkas.info/whitepaper.html" target="_blank" rel="noopener">Read the technical whitepaper ↗</a>
+      </div>
+    </section>
+
+    <section id="obsidian" class="section shell obsidian-section" aria-label="Learn about Obsidian">
+      <div class="obsidian-intro">
+        <div class="section-heading">
+          <p class="eyebrow">OBSIDIAN · THE NEXT PAYMENT LAYER</p>
+          <h2>Private payments.<br><span>Built for a quantum future.</span></h2>
+          <p>Obsidian is an upcoming ZKAS upgrade designed to protect private payments using cryptographic hashes instead of elliptic-curve keys. It keeps the proof-of-work BlockDAG, but changes how payments are secured and verified.</p>
+        </div>
+        <div class="obsidian-status">
+          <span class="obsidian-status-dot" aria-hidden="true"></span>
+          <div><strong>Not activated on mainnet</strong><p>As of December 18, 2026, the project reports Obsidian is built but not activated. ZKAS today uses Orchard privacy, which is not post-quantum. The security analysis has assumptions and is not a completed independent audit.</p></div>
+        </div>
+      </div>
+      <div class="obsidian-pillars">
+        <article><span class="obsidian-glyph" aria-hidden="true">#</span><h3>Why quantum matters</h3><p>A sufficiently capable quantum computer could break the elliptic-curve mathematics behind many cryptocurrencies. Obsidian uses hash-based signatures and proofs to avoid that particular vulnerability.</p><strong class="obsidian-number">~128 bits</strong><small>Estimated quantum security target, not a guarantee</small></article>
+        <article><span class="obsidian-glyph" aria-hidden="true">✓</span><h3>Private, yet verifiable</h3><p>Imagine showing a cashier that you have enough money without exposing your balance or payment history. A zero-knowledge proof lets a node check the rules without seeing the private payment details.</p><strong class="obsidian-number">Hash-based</strong><small>SLH-DSA signatures and BLAKE2b STARK proofs</small></article>
+        <article><span class="obsidian-glyph" aria-hidden="true">▦</span><h3>Less data to keep</h3><p>Payment proofs are large, but nodes can discard them after verified summaries and finality. The goal is to let people run nodes without storing every historical proof forever.</p><strong class="obsidian-number">384 B</strong><small>Permanent pool state per payment, with Ledger Summary available</small></article>
+      </div>
+      <div class="obsidian-lesson">
+        <div class="obsidian-lesson-head"><div><h3>Follow a private payment</h3><p>Open each step to see how the design works after activation.</p></div><span class="obsidian-lesson-tag">Interactive explainer</span></div>
+        <div class="obsidian-flow">
+          <details open><summary><span class="obsidian-step-icon" aria-hidden="true">01</span><span><strong>Send</strong><small>Wallet creates a proof</small></span></summary><p>A new recipient code and a hash-based signature help authorize payment. The proof demonstrates that the payment obeys the rules without revealing the private details to the network.</p></details>
+          <details><summary><span class="obsidian-step-icon" aria-hidden="true">02</span><span><strong>Verify</strong><small>About 1 second per block</small></span></summary><p>Every live node checks the full payment proof. Blocks remain about 5 KB, while proofs measuring roughly 0.97 MB travel alongside them. The design allows up to three payments per second.</p></details>
+          <details><summary><span class="obsidian-step-icon" aria-hidden="true">03</span><span><strong>Summarize</strong><small>About 10 minutes at full load</small></span></summary><p>Summarizers combine verified proofs into compact recursive proofs. The timing is an estimate that depends on enough summarizers keeping up. New nodes can verify summaries independently.</p></details>
+          <details><summary><span class="obsidian-step-icon" aria-hidden="true">04</span><span><strong>Prune</strong><small>At least 12 h 10 min deep</small></span></summary><p>Only after a covering summary is final and a proof is sufficiently deep may nodes discard that proof and its signatures. Coins do not expire; the necessary state remains. A separate Ledger Summary is still in development, so additional data must be retained until it is available.</p></details>
+        </div>
+      </div>
+      <div class="obsidian-bottom">
+        <div class="obsidian-faq">
+          <h3>What does this mean for me?</h3>
+          <details><summary>Is my ZKAS quantum-resistant today?</summary><p>No. Today's Orchard payment layer remains curve-based. Obsidian is a planned upgrade, and a sufficiently capable quantum computer is a future threat, not evidence that current coins have already been broken.</p></details>
+          <details><summary>Do I need to move my coins now?</summary><p>No migration is available before activation. The published design calls for a manual move from Orchard to a new Obsidian wallet during a limited migration period. Wait for official release instructions, verify software and never enter your recovery phrase on a website.</p></details>
+          <details><summary>Does it replace Kaspa or change mining hardware?</summary><p>No. ZKAS retains its own GHOSTDAG ordering and kHeavyHash proof of work, including Kaspa merge mining. The change is to the payment layer. Summarizers are separate from miners and share payment fees with them; miners retain the block subsidy.</p></details>
+          <details><summary>Does private mean completely anonymous?</summary><p>No. Payment details are designed to stay hidden on the ledger, but recipient codes, wallet handling, network metadata and off-chain activity still matter. The protocol cannot guarantee anonymity against every observer.</p></details>
+        </div>
+        <div class="obsidian-resources">
+          <h3>Go deeper</h3>
+          <p>Explore the full technical breakdown, benchmarks and interactive comparisons on our community analytics site, or verify the design against the original research.</p>
+          <a class="btn btn-primary" href="https://zkas.stream/obsidian" target="_blank" rel="noopener">Explore Obsidian on ZKAS.stream ↗</a>
+          <a class="btn btn-secondary" href="https://zkas.info/obsidian" target="_blank" rel="noopener">Official Obsidian overview ↗</a>
+          <a class="btn btn-secondary" href="https://zkas.info/obsidian/whitepaper.html" target="_blank" rel="noopener">Read the Obsidian whitepaper ↗</a>
+          <small>Source: Ronnie and O. Brown, December 17, 2026.</small>
+        </div>
       </div>
     </section>
 

@@ -388,3 +388,47 @@ html[dir="rtl"] .transfer-line i { transform: scaleX(-1); }
 
 /* Keep the hero headline's hyphen clear of adjacent letters without changing translation keys. */
 .hero h1 span { letter-spacing: -.025em; }
+
+
+/* Obsidian educational section, scoped to preserve existing styles. */
+.obsidian-section { scroll-margin-top: 24px; }
+.obsidian-section .section-heading h2 span { color: var(--cyan); }
+.obsidian-intro { display:grid; grid-template-columns:1.4fr .85fr; gap:36px; align-items:center; }
+.obsidian-status { display:flex; align-items:flex-start; gap:13px; border:1px solid rgba(240,184,103,.27); border-radius:16px; padding:22px; background:rgba(240,184,103,.055); }
+.obsidian-status-dot { flex:none; width:9px; height:9px; border-radius:50%; background:#efbc76; margin-top:6px; }
+.obsidian-status strong { color:#f1ca91; font-size:16px; }
+.obsidian-status p { color:var(--muted); margin:9px 0 0; line-height:1.65; font-size:14px; }
+.obsidian-pillars { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:36px; }
+.obsidian-pillars article { display:flex; flex-direction:column; align-items:flex-start; border:1px solid var(--line); border-radius:18px; padding:25px; background:linear-gradient(155deg,rgba(121,237,219,.05),rgba(10,17,24,.55)); }
+.obsidian-glyph { display:grid; place-items:center; width:44px; height:44px; background:rgba(121,237,219,.08); color:var(--cyan); border:1px solid var(--line); border-radius:12px; font-size:24px; font-weight:700; }
+.obsidian-section h3 { margin:20px 0 10px; font-size:23px; letter-spacing:-.02em; }
+.obsidian-pillars p,.obsidian-lesson p,.obsidian-faq p,.obsidian-resources p { color:var(--muted); font-size:15px; line-height:1.7; margin:0 0 18px; }
+.obsidian-number { display:block; margin-top:auto; padding-top:12px; color:var(--cyan); font-size:30px; letter-spacing:-.04em; }
+.obsidian-pillars small,.obsidian-resources small { color:var(--muted); font-size:12px; line-height:1.5; }
+.obsidian-lesson { border:1px solid var(--line); border-radius:20px; padding:26px; margin-top:24px; background:var(--panel); }
+.obsidian-lesson-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px; }
+.obsidian-lesson h3,.obsidian-bottom h3 { margin-top:0; }
+.obsidian-lesson-tag { color:var(--cyan); font-size:12px; font-weight:600; }
+.obsidian-flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; align-items:start; }
+.obsidian-flow details { border:1px solid var(--line); background:rgba(255,255,255,.015); border-radius:12px; padding:14px; }
+.obsidian-flow details[open] { border-color:rgba(121,237,219,.45); }
+.obsidian-flow summary { display:flex; gap:9px; cursor:pointer; align-items:flex-start; list-style:none; }
+.obsidian-flow summary::-webkit-details-marker { display:none; }
+.obsidian-flow summary::after { content:'+'; color:var(--cyan); margin-inline-start:auto; line-height:1.1; }
+.obsidian-flow details[open] summary::after { content:'−'; }
+.obsidian-flow summary strong,.obsidian-flow summary small { display:block; }
+.obsidian-flow summary small { font-size:11px; color:var(--muted); line-height:1.45; margin-top:5px; }
+.obsidian-step-icon { flex:none; color:var(--cyan); font-size:12px; font-weight:700; padding-top:3px; }
+.obsidian-flow p { margin:15px 0 0; font-size:13px; }
+.obsidian-bottom { display:grid; grid-template-columns:1.25fr 1fr; gap:20px; margin-top:24px; }
+.obsidian-faq,.obsidian-resources { border:1px solid var(--line); border-radius:18px; padding:25px; }
+.obsidian-faq details { border-top:1px solid var(--line); padding:14px 0; }
+.obsidian-faq summary { color:var(--text); font-weight:600; cursor:pointer; font-size:15px; line-height:1.45; }
+.obsidian-faq details p { margin:12px 0 0; }
+.obsidian-resources { display:flex; flex-direction:column; gap:10px; background:linear-gradient(155deg,rgba(121,237,219,.06),transparent); }
+.obsidian-resources h3,.obsidian-resources p { margin-bottom:4px; }
+.obsidian-resources .btn { text-align:center; }
+.obsidian-resources small { margin-top:8px; }
+.obsidian-section summary:focus-visible { outline:2px solid var(--cyan); outline-offset:4px; border-radius:4px; }
+@media(max-width:900px){.obsidian-intro,.obsidian-bottom{grid-template-columns:1fr}.obsidian-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.obsidian-pillars,.obsidian-flow{grid-template-columns:1fr}.obsidian-lesson,.obsidian-faq,.obsidian-resources{padding:18px}.obsidian-pillars article{padding:20px}.obsidian-intro{gap:16px}}
